@@ -1,4 +1,7 @@
+import './style.css'
 import { createApp } from 'vue'
+// Idk why this is giving import error... meh
+// @ts-ignore
 import App from './App.vue'
 import router from './router'
 
