@@ -1,0 +1,20 @@
+version: "2"
+linters:
+  default: standard
+  settings:
+    gocyclo:
+      min-complexity: 22
+    lll:
+      line-length: 140
+    misspell:
+      locale: US
+    nestif:
+      min-complexity: 12
+    staticcheck:
+      checks:
+        - all
+        - "-ST1003" # Poorly chosen identifier: https://staticcheck.dev/docs/checks/#ST1003
+formatters:
+  enable:
+    - gofumpt
+    - goimports
