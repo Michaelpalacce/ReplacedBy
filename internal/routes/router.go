@@ -10,8 +10,9 @@ import (
 func SetupRouter(
 	userHandler handlers.UsersHandler,
 ) *gin.Engine {
-	gin.SetMode(gin.DebugMode)
 	r := gin.Default()
+	r.Use(gin.Recovery())
+	r.Use(gin.Logger())
 
 	v1 := r.Group("/api/v1")
 
