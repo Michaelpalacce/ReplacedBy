@@ -9,6 +9,12 @@ import (
 	"github.com/lmittmann/tint"
 )
 
+var defaultLogger *slog.Logger = slog.Default().With()
+
+func Default() *slog.Logger {
+	return defaultLogger
+}
+
 // ConfigureLogging will set a default logger to have colors
 // Utilizes tint
 func ConfigureLogging() {

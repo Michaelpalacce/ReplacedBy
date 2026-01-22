@@ -149,12 +149,12 @@ func Open(driverOptions ...DriverOption) (*sql.DB, error) {
 	opts.setOptionsWithDefaults(driverOptions...)
 
 	if err := opts.validate(); err != nil {
-		return nil, fmt.Errorf("error validating database driver options: %v", err)
+		return nil, fmt.Errorf("error validating database driver options: %w", err)
 	}
 
 	dbDriver, err := sql.Open("mysql", opts.DSN())
 	if err != nil {
-		return nil, fmt.Errorf("error creating database driver: %v", err)
+		return nil, fmt.Errorf("error creating database driver: %w", err)
 	}
 
 	dbDriver.SetConnMaxLifetime(opts.connMaxLifetime)
