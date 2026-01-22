@@ -1,6 +1,6 @@
-# ReplacedByAI
+# ReplacedBy
 
-A simple project that is intended to track people and their stories about getting replaced by AI.
+A simple project that is intended to track people and their stories about getting replaced by AI, Automation, Robots, etc.
 
 ## Env Variables
 

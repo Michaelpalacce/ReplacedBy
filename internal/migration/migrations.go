@@ -14,18 +14,23 @@ import (
 var migrationFiles embed.FS
 
 func Migrate(db *sql.DB, log *slog.Logger) error {
+	if err := createMigrationIfNotExists(db); err != nil {
+		return fmt.Errorf("error ensuring migration table exists: %w", err)
+	}
+
 	migrations := []struct {
 		version int64
 		name    string
 		file    string
 	}{
-		{version: 1, name: "seed_data", file: "migrations/1_seed_data.sql"},
+		{version: 1, name: "seed_data_countries", file: "migrations/1_seed_data_countries.sql"},
+		{version: 2, name: "seed_data_jobs_sectors", file: "migrations/2_seed_data_jobs_sectors.sql"},
 	}
 
 	log.Info("Running migrations...")
 
 	for _, m := range migrations {
-		log = log.With("name", m.name, "version", m.version, "file", m.file)
+		log := log.With("name", m.name, "version", m.version, "file", m.file)
 
 		var exists bool
 
@@ -36,7 +41,10 @@ func Migrate(db *sql.DB, log *slog.Logger) error {
 
 		if !exists {
 			log.Info("Applying migration")
-			content, _ := migrationFiles.ReadFile(m.file)
+			content, err := migrationFiles.ReadFile(m.file)
+			if err != nil {
+				return fmt.Errorf("error trying to read file(%s): %w", m.file, err)
+			}
 
 			tx, err := db.Begin()
 			if err != nil {
@@ -61,6 +69,18 @@ func Migrate(db *sql.DB, log *slog.Logger) error {
 				return fmt.Errorf("error trying to commit transaction: %w", err)
 			}
 		}
+	}
+	return nil
+}
+
+// createMigrationIfNotExists ensures that we have a migrations table
+func createMigrationIfNotExists(db *sql.DB) error {
+	content, err := migrationFiles.ReadFile("migrations/0_seed_migrations.sql")
+	if err != nil {
+		return fmt.Errorf("could not run initial migration: %w", err)
+	}
+	if _, err := db.Exec(string(content)); err != nil {
+		return fmt.Errorf("could not run initial migration: %w", err)
 	}
 	return nil
 }

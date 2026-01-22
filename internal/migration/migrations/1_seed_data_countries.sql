@@ -264,3 +264,23 @@ INSERT INTO countries (code, name) VALUES
 ('ZM', 'Zambia'),
 ('ZW', 'Zimbabwe')
 ON DUPLICATE KEY UPDATE name=VALUES(name);
+
+
+CREATE TABLE IF NOT EXISTS sectors (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    slug VARCHAR(100) NOT NULL UNIQUE, -- e.g., 'technology', for urls
+    name VARCHAR(100) NOT NULL,        -- e.g., 'Technology', for humanz
+    hit_counter BIGINT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS jobs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    sector_id INT NOT NULL, -- `tis the FOREIGN key
+    slug VARCHAR(100) NOT NULL UNIQUE, -- e.g., 'software-engineer', for urls
+    title VARCHAR(100) NOT NULL,       -- e.g., 'Software Engineer', for humanz
+    hit_counter BIGINT UNSIGNED NOT NULL DEFAULT 0,
+    CONSTRAINT fk_job_sector 
+        FOREIGN KEY (sector_id) 
+        REFERENCES sectors(id) 
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
