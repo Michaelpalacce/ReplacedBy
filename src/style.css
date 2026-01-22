@@ -16,3 +16,7 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #888;
 }
+
+body{
+  background: #1e1e2e;
+}
