@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS countries (
     INDEX idx_hit_counter (hit_counter)
 ) ENGINE=InnoDB;
 
+-- @WARN: The standard from wikipedia was given to gemini to generate... errors may exist!
 INSERT INTO countries (code, name) VALUES
 ('AF', 'Afghanistan'),
 ('AX', 'Åland Islands'),
