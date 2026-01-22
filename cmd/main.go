@@ -49,13 +49,13 @@ func main() {
 		}
 	}()
 
-	if err := migration.Migrate(db, log.With("component", "migrations")); err != nil {
+	if err := migration.Migrate(db, log.With()); err != nil {
 		log.Error("failed to run migrations", "err", err)
 		os.Exit(1)
 	}
 
 	usersHandler := *handlers.NewUsersHandler(
-		services.NewUsersService(db, log.With("component", "UserService")),
+		services.NewUsersService(db, log.With()),
 	)
 
 	r := routes.SetupRouter(

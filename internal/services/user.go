@@ -6,15 +6,15 @@ import (
 )
 
 type UsersService struct {
-	DB     *sql.DB
-	Logger *slog.Logger
+	db  *sql.DB
+	log *slog.Logger
 }
 
 // NewUsersService will return an instance of the User Service
-func NewUsersService(db *sql.DB, logger *slog.Logger) *UsersService {
+func NewUsersService(db *sql.DB, log *slog.Logger) *UsersService {
 	return &UsersService{
-		DB:     db,
-		Logger: logger.With("service", "users"),
+		db:  db,
+		log: log.With("service", "users"),
 	}
 }
 
@@ -26,7 +26,7 @@ func NewUsersService(db *sql.DB, logger *slog.Logger) *UsersService {
 //
 // Will return an error if the user already exists or other issues happen
 func (u UsersService) CreateUser() error {
-	u.Logger.Info("Creating a new user", "user", "USERNAME")
+	u.log.Info("Creating a new user", "user", "USERNAME")
 
 	// if user.Username == "" {
 	// 	return fmt.Errorf("username cannot be empty")
@@ -72,7 +72,7 @@ func (u UsersService) CreateUser() error {
 // DeleteUser deletes the user given the ID.
 // If the user doesn't exist, does nothing.
 func (u UsersService) DeleteUser(id string) error {
-	u.Logger.Info("Deleting user", "id", id)
+	u.log.Info("Deleting user", "id", id)
 	// userCollection := u.DB.Collections.UsersCollection
 	//
 	// ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
