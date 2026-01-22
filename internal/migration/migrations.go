@@ -5,6 +5,7 @@ import (
 	"embed"
 	"fmt"
 	"log/slog"
+	"strings"
 
 	"github.com/hashicorp/go-multierror"
 )
@@ -42,8 +43,13 @@ func Migrate(db *sql.DB, log *slog.Logger) error {
 				return err
 			}
 
-			if _, err := tx.Exec(string(content)); err != nil {
-				return multierror.Append(err, tx.Rollback())
+			for statement := range strings.SplitSeq(string(content), ";") {
+				if strings.TrimSpace(statement) == "" {
+					continue
+				}
+				if _, err := tx.Exec(statement); err != nil {
+					return multierror.Append(err, tx.Rollback())
+				}
 			}
 
 			if _, err := tx.Exec("INSERT INTO migrations (version, name) VALUES (?, ?)", m.version, m.name); err != nil {
