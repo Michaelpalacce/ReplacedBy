@@ -58,8 +58,19 @@ func main() {
 		services.NewUsersService(db, log.With()),
 	)
 
+	counterSvc, err := services.NewCounterService(db, log.With())
+	if err != nil {
+		log.Error("failed to create new counter service", "err", err)
+		os.Exit(1)
+	}
+
+	counterHandler := *handlers.NewCounterHandler(
+		counterSvc,
+	)
+
 	r := routes.SetupRouter(
-		usersHandler,
+		&usersHandler,
+		&counterHandler,
 	)
 
 	// @TODO: Read: https://github.com/gin-gonic/gin/blob/master/docs/doc.md#dont-trust-all-proxies

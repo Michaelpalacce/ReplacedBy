@@ -1,0 +1,41 @@
+package models
+
+import (
+	"database/sql"
+	"fmt"
+
+	_ "github.com/go-sql-driver/mysql"
+)
+
+type Job struct {
+	ID         int
+	SectorID   int
+	Slug       string
+	Title      string
+	HitCounter uint64
+}
+
+func GetJobs(db *sql.DB, sectorID int) ([]Job, error) {
+	rows, err := db.Query(fmt.Sprintf("SELECT id, sector_id, slug, title, hit_counter FROM jobs WHERE sector_id=%d", sectorID))
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var jobs []Job
+
+	for rows.Next() {
+		var j Job
+		err = rows.Scan(&j.ID, &j.SectorID, &j.Slug, &j.Title, &j.HitCounter)
+		if err != nil {
+			return nil, err
+		}
+		jobs = append(jobs, j)
+	}
+
+	if err = rows.Err(); err != nil {
+		return nil, err
+	}
+
+	return jobs, nil
+}

@@ -8,7 +8,8 @@ import (
 
 // SetupRouter configures the application routes.
 func SetupRouter(
-	userHandler handlers.UsersHandler,
+	userHandler *handlers.UsersHandler,
+	counterHandler *handlers.CounterHandler,
 ) *gin.Engine {
 	r := gin.Default()
 	r.Use(gin.Recovery())
@@ -17,6 +18,12 @@ func SetupRouter(
 	v1 := r.Group("/api/v1")
 
 	authMiddleware := middleware.Auth(userHandler.Service)
+
+	// Counter Routes
+	counterRoutes := v1.Group("/counter")
+	{
+		counterRoutes.GET("/", counterHandler.GetCounters)
+	}
 
 	// User Routes
 	userRoutes := v1.Group("/users")
