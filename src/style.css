@@ -1,22 +1,7 @@
 @import 'tailwindcss';
 @import '@catppuccin/tailwindcss/mocha.css';
 
-::-webkit-scrollbar {
-  width: 15px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #555;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #888;
-}
-
-body{
-  background: #1e1e2e;
+body {
+  background-color: #11111b;
+  color: #cdd6f4;
 }

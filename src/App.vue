@@ -1,10 +1,9 @@
 <template>
-	<div>
+	<div class="bg-ctp-base text-ctp-text min-h-screen">
 		<router-view />
 	</div>
 </template>
 
-<script setup lang="ts">
-</script>
+<script lang="ts"></script>
 
 <style scoped></style>

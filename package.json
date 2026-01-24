@@ -19,7 +19,8 @@
     "axios": "^1.13.2",
     "vue": "^3.5.26",
     "vue-countup-v3": "^1.4.2",
-    "vue-router": "^4.6.4"
+    "vue-router": "^4.6.4",
+    "vue3-map-chart": "^0.1.8"
   },
   "devDependencies": {
     "@catppuccin/tailwindcss": "^1.0.0",
