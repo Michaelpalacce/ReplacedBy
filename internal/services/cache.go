@@ -4,7 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
-	"log"
+	"log/slog"
 	"sync"
 	"time"
 
@@ -14,6 +14,7 @@ import (
 type CounterCache struct {
 	db       *sql.DB
 	interval string
+	log      *slog.Logger
 
 	mu   sync.RWMutex
 	data CountersData
@@ -24,13 +25,17 @@ type SectorGroup struct {
 	Jobs   []models.Job  `json:"jobs"`
 }
 
-type CountersData []SectorGroup
+type CountersData struct {
+	Sectors   []SectorGroup    `json:"sectors"`
+	Countries []models.Country `json:"countries"`
+}
 
 // NewCounterCache Returns a new counter cache. You should not have more than one per process.
-func NewCounterCache(db *sql.DB, inteval string) *CounterCache {
+func NewCounterCache(db *sql.DB, inteval string, log *slog.Logger) *CounterCache {
 	return &CounterCache{
 		db:       db,
 		interval: inteval,
+		log:      log,
 	}
 }
 
@@ -40,8 +45,10 @@ func (c *CounterCache) Hydrate(ctx context.Context) error {
 		return fmt.Errorf("error parsing duration (%s): %w", c.interval, err)
 	}
 
+	c.log.Info("Hydrating initial data...")
 	// Fetch immediately once, then on a timer
 	c.fetchData()
+	c.log.Info("Initial data hydration done.")
 
 	go func() {
 		t := time.NewTicker(duration)
@@ -52,6 +59,7 @@ func (c *CounterCache) Hydrate(ctx context.Context) error {
 			case <-ctx.Done():
 				return
 			case <-t.C:
+				c.log.Debug("Refreshing data...")
 				c.fetchData()
 			}
 		}
@@ -76,14 +84,14 @@ func (c *CounterCache) fetchData() {
 
 	sectors, err := models.GetSectors(c.db)
 	if err != nil {
-		log.Printf("Error fetching sectors: %v", err)
+		c.log.Error("Error fetching sectors", "err", err)
 		return
 	}
 
 	for _, sector := range sectors {
 		jobs, err := models.GetJobs(c.db, sector.ID)
 		if err != nil {
-			log.Printf("Error fetching jobs for sector %s: %v", sector.Slug, err)
+			c.log.Error("Error fetching jobs for sector", "sector", sector.Slug, "err", err)
 			continue
 		}
 
@@ -93,7 +101,16 @@ func (c *CounterCache) fetchData() {
 		})
 	}
 
+	countries, err := models.GetCountries(c.db)
+	if err != nil {
+		c.log.Error("Error fetching countries", "err", err)
+		return
+	}
+
 	c.mu.Lock()
-	c.data = sectorGroups
+	c.data = CountersData{
+		Sectors:   sectorGroups,
+		Countries: countries,
+	}
 	c.mu.Unlock()
 }

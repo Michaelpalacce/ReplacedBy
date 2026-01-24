@@ -1,5 +1,5 @@
 <template>
-	<MapComponent />
+	<MapComponent :countriesData="countries" />
 	<!-- @TODO: Maybe should be moved to separate components... can't be bothered at the moment-->
 	<div class="flex flex-col items-center p-8 min-h-screen">
 		<div class="w-full max-w-6xl">
@@ -11,7 +11,7 @@
 
 			<transition-group tag="div" name="card-shuffle" class="flex flex-wrap -mx-4"
 				:class="{ 'instant-move': isCollapsing }">
-				<div v-for="counter in orderedCounters" :key="counter.sector.id" class="card-container px-4"
+				<div v-for="counter in orderedSectorCounters" :key="counter.sector.id" class="card-container px-4"
 					:class="getCardWidthClass(counter.sector.id)">
 					<div @click="toggleMaximize(counter.sector.id)"
 						class="card bg-ctp-surface0 rounded-xl shadow-lg shadow-ctp-crust mb-8 cursor-pointer flex flex-col">
@@ -62,7 +62,7 @@ interface ExtendedJob extends communicator.Job {
 	previousHit?: number
 }
 
-interface ExtendedCounter extends Omit<communicator.Counter, 'jobs'> {
+interface ExtendedCounter extends Omit<communicator.SectorCounter, 'jobs'> {
 	previousHit?: number
 	jobs: ExtendedJob[]
 	sectorTotalHits: number
@@ -77,12 +77,15 @@ export default {
 			counters: [] as ExtendedCounter[],
 			maximizedSectorId: null as number | null,
 			isCollapsing: false,
+			countries: {} as {
+				[key: string]: number
+			}
 		}
 	},
 
 	computed: {
-		// orderedCounters will push maximizedSectorId counter to the top if one exists, otherwise, sort normally
-		orderedCounters(): ExtendedCounter[] {
+		// orderedSectorCounters will push maximizedSectorId counter to the top if one exists, otherwise, sort normally
+		orderedSectorCounters(): ExtendedCounter[] {
 			return [...this.counters].sort((a, b) => {
 				if (this.maximizedSectorId !== null) {
 					if (a.sector.id === this.maximizedSectorId) return -1;
@@ -127,8 +130,17 @@ export default {
 				return
 			}
 
-			const newData: communicator.Counter[] = response.data
+			const responseData = response.data
 
+			this.updateSectors(responseData.sectors) // async
+			this.updateCountries(responseData.countries) // async
+		},
+		async updateCountries(responseData: communicator.Country[]) {
+			responseData.forEach(c => {
+				this.countries[c.code] = c.hitCounter
+			})
+		},
+		async updateSectors(newData: communicator.SectorCounter[]) {
 			// Map for efficiency
 			const oldSectorsMap = new Map(this.counters.map(c => [c.sector.id, c]));
 

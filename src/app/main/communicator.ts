@@ -15,12 +15,22 @@ export interface Job {
   title: string
 }
 
-export interface Counter {
+export interface Country {
+  id: number
+  hitCounter: number
+  name: string
+  code: string
+}
+
+export interface SectorCounter {
   sector: Sector
   jobs: Job[]
 }
 
-export type CountersResponse = Counter[]
+export type CountersResponse = {
+  sectors: SectorCounter[]
+  countries: Country[]
+}
 
 class ApiCommunicator {
   /**

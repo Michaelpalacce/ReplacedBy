@@ -14,7 +14,7 @@ type CounterService struct {
 }
 
 func NewCounterService(db *sql.DB, log *slog.Logger, ctx context.Context) (*CounterService, error) {
-	counterCache := NewCounterCache(db, "10s")
+	counterCache := NewCounterCache(db, "10s", log)
 	if err := counterCache.Hydrate(ctx); err != nil { // context should be eventually cancellabel from system <C-c>
 		return nil, fmt.Errorf("could not hydrate cache with data: %w", err)
 	}

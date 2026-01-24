@@ -1,5 +1,5 @@
 <template>
-	<MapChart :data="data">
+	<MapChart :data="countriesData" :baseColor="baseColor">
 		<WorldMap />
 	</MapChart>
 </template>
@@ -12,10 +12,11 @@ export default {
 	components: { WorldMap, MapChart },
 	data: function () {
 		return {
-			data: {
-				BG: 123
-			}
+			baseColor: "#f38ba8"
 		}
+	},
+	props: {
+		countriesData: {},
 	}
 }
 </script>
