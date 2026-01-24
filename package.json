@@ -16,6 +16,7 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
+    "axios": "^1.13.2",
     "vue": "^3.5.26",
     "vue-countup-v3": "^1.4.2",
     "vue-router": "^4.6.4"

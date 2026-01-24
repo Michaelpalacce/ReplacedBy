@@ -1,10 +1,3 @@
-CREATE TABLE IF NOT EXISTS migrations (
-    version BIGINT NOT NULL,
-    name VARCHAR(255) NOT NULL,
-    applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (version)
-) ENGINE=InnoDB;
-
 CREATE TABLE IF NOT EXISTS countries (
     id INT AUTO_INCREMENT PRIMARY KEY,
     code CHAR(2) NOT NULL UNIQUE, -- ISO 3166-1 alpha-2 Ref: https://en.wikipedia.org/wiki/ISO_3166-1

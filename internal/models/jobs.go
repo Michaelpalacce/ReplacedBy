@@ -8,11 +8,11 @@ import (
 )
 
 type Job struct {
-	ID         int
-	SectorID   int
-	Slug       string
-	Title      string
-	HitCounter uint64
+	ID         int    `json:"id"`
+	SectorID   int    `json:"sectorId"`
+	Slug       string `json:"slug"`
+	Title      string `json:"title"`
+	HitCounter uint64 `json:"hitCounter"`
 }
 
 func GetJobs(db *sql.DB, sectorID int) ([]Job, error) {

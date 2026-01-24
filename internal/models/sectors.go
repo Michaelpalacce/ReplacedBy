@@ -7,10 +7,10 @@ import (
 )
 
 type Sector struct {
-	ID         int
-	Slug       string
-	Name       string
-	HitCounter uint64
+	ID         int    `json:"id"`
+	Slug       string `json:"slug"`
+	Name       string `json:"name"`
+	HitCounter uint64 `json:"hitCounter"`
 }
 
 func GetSectors(db *sql.DB) ([]Sector, error) {

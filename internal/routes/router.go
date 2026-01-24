@@ -3,6 +3,7 @@ package routes
 import (
 	"github.com/Michaelpalacce/ReplacedByAI/internal/handlers"
 	"github.com/Michaelpalacce/ReplacedByAI/internal/middleware"
+	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 )
 
@@ -14,6 +15,7 @@ func SetupRouter(
 	r := gin.Default()
 	r.Use(gin.Recovery())
 	r.Use(gin.Logger())
+	r.Use(cors.Default()) // @TODO: Don't allow everything at some point
 
 	v1 := r.Group("/api/v1")
 
@@ -22,7 +24,7 @@ func SetupRouter(
 	// Counter Routes
 	counterRoutes := v1.Group("/counter")
 	{
-		counterRoutes.GET("/", counterHandler.GetCounters)
+		counterRoutes.GET("", counterHandler.GetCounters)
 	}
 
 	// User Routes
