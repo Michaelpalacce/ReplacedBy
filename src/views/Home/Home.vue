@@ -1,4 +1,5 @@
 <template>
+	<!-- This needs better styling -->
 	<div v-for="counter in counters">
 		<CountUp :key="counter.sector.id" :startVal="counter.previousHit || 0" class="text-ctp-text"
 			:options="{ prefix: `${counter.sector.name}: ` }" :endVal="counter.sector.hitCounter" :duration="2" />
@@ -37,7 +38,7 @@ export default {
 		async refreshCounters() {
 			try {
 				const response = await api.getAllCounters();
-				const newData = response.data.data;
+				const newData = response.data;
 
 				this.counters = newData.map((newItem: communicator.Counter) => {
 					const existing = this.counters.find(c => c.sector.id === newItem.sector.id);

@@ -20,9 +20,7 @@ export interface Counter {
   jobs: Job[]
 }
 
-export type CountersResponse = {
-  data: Counter[]
-}
+export type CountersResponse = Counter[]
 
 /**
  * @brief	ApiCommunicator used to make request to the API of the ServerEmulator

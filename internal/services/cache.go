@@ -24,9 +24,7 @@ type SectorGroup struct {
 	Jobs   []models.Job  `json:"jobs"`
 }
 
-type CountersData struct {
-	Data []SectorGroup `json:"data"` // Changed from map to slice
-}
+type CountersData []SectorGroup
 
 // NewCounterCache Returns a new counter cache. You should not have more than one per process.
 func NewCounterCache(db *sql.DB, inteval string) *CounterCache {
@@ -42,6 +40,7 @@ func (c *CounterCache) Hydrate(ctx context.Context) error {
 		return fmt.Errorf("error parsing duration (%s): %w", c.interval, err)
 	}
 
+	// Fetch immediately once, then on a timer
 	c.fetchData()
 
 	go func() {
@@ -95,6 +94,6 @@ func (c *CounterCache) fetchData() {
 	}
 
 	c.mu.Lock()
-	c.data = CountersData{Data: sectorGroups}
+	c.data = sectorGroups
 	c.mu.Unlock()
 }
