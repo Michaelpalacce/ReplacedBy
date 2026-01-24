@@ -1,13 +1,13 @@
 import axios, { type AxiosResponse } from 'axios'
 
-interface Sector {
+export interface Sector {
   id: number
   hitCounter: number
   name: string
   slug: string
 }
 
-interface Job {
+export interface Job {
   id: number
   hitCounter: number
   sectorId: number
