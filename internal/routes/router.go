@@ -2,14 +2,12 @@ package routes
 
 import (
 	"github.com/Michaelpalacce/ReplacedByAI/internal/handlers"
-	"github.com/Michaelpalacce/ReplacedByAI/internal/middleware"
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 )
 
 // SetupRouter configures the application routes.
 func SetupRouter(
-	userHandler *handlers.UsersHandler,
 	counterHandler *handlers.CounterHandler,
 ) *gin.Engine {
 	r := gin.Default()
@@ -19,19 +17,10 @@ func SetupRouter(
 
 	v1 := r.Group("/api/v1")
 
-	authMiddleware := middleware.Auth(userHandler.Service)
-
 	// Counter Routes
 	counterRoutes := v1.Group("/counter")
 	{
 		counterRoutes.GET("", counterHandler.GetCounters)
-	}
-
-	// User Routes
-	userRoutes := v1.Group("/users")
-	{
-		userRoutes.POST("/", userHandler.CreateUser)
-		userRoutes.DELETE("/", authMiddleware, userHandler.DeleteUser)
 	}
 
 	// // Items Routes

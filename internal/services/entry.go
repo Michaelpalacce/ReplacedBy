@@ -10,8 +10,8 @@ type EntryService struct {
 	log *slog.Logger
 }
 
-func NewEntryService(db *sql.DB, log *slog.Logger) *UsersService {
-	return &UsersService{
+func NewEntryService(db *sql.DB, log *slog.Logger) *EntryService {
+	return &EntryService{
 		db:  db,
 		log: log.With("service", "users"),
 	}

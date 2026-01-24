@@ -1,8 +1,13 @@
 package main
 
 import (
+	"context"
 	"database/sql"
+	"net/http"
 	"os"
+	"os/signal"
+	"syscall"
+	"time"
 
 	"github.com/Michaelpalacce/ReplacedByAI/internal/handlers"
 	"github.com/Michaelpalacce/ReplacedByAI/internal/migration"
@@ -54,11 +59,11 @@ func main() {
 		os.Exit(1)
 	}
 
-	usersHandler := *handlers.NewUsersHandler(
-		services.NewUsersService(db, log.With()),
-	)
+	// Service context for background work
+	srvContext, srvCancel := context.WithCancel(context.Background())
+	defer srvCancel()
 
-	counterSvc, err := services.NewCounterService(db, log.With())
+	counterSvc, err := services.NewCounterService(db, log.With(), srvContext)
 	if err != nil {
 		log.Error("failed to create new counter service", "err", err)
 		os.Exit(1)
@@ -69,13 +74,32 @@ func main() {
 	)
 
 	r := routes.SetupRouter(
-		&usersHandler,
 		&counterHandler,
 	)
 
-	// @TODO: Read: https://github.com/gin-gonic/gin/blob/master/docs/doc.md#dont-trust-all-proxies
-	if err := r.Run(); err != nil { // listen and serve on 0.0.0.0:${PORT} (for windows "localhost:${PORT}")
-		log.Error("failed to run server", "err", err)
+	// @TODO: Pass ADDRESS somehow
+	srv := &http.Server{Addr: ":8080", Handler: r}
+
+	// Ref: https://medium.com/@kittipat_1413/graceful-shutdown-in-golang-gin-a-complete-guide-130e3f075415
+	go func() {
+		if err := srv.ListenAndServe(); err != nil {
+			log.Error("failed to run server", "err", err)
+			os.Exit(1)
+		}
+	}()
+
+	quit := make(chan os.Signal, 1)
+	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
+	<-quit
+	log.Warn("Shutdown signal received")
+
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+
+	if err := srv.Shutdown(ctx); err != nil {
+		log.Error("Forced shutdown: %s", err)
 		os.Exit(1)
 	}
+
+	log.Info("Server exited gracefully")
 }
