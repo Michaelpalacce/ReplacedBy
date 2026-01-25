@@ -15,7 +15,7 @@
 				<select id="country" v-model="post.countryId"
 					class="shadow appearance-none border rounded w-full py-2 px-3 text-ctp-text leading-tight focus:outline-none focus:shadow-outline bg-ctp-base border-ctp-surface1">
 					<option value="">Select a Country</option>
-					<option v-for="country in counters.countries" :key="country.id" :value="country.id">
+					<option v-for="country in countersData.countries" :key="country.id" :value="country.id">
 						{{ country.name }}
 					</option>
 				</select>
@@ -62,43 +62,45 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue'
-import api, {
-	type Country,
-	type SectorCounter,
-	type PostPayload,
-} from '../app/main/communicator'
-
-interface CountersData {
-	countries: Country[]
-	sectors: SectorCounter[]
-}
+import { defineComponent, type PropType } from 'vue'
+import api, { type CountersResponse, type PostPayload } from '../app/main/communicator'
 
 export default defineComponent({
 	name: 'PostSubmissionForm',
 	data() {
 		return {
 			post: {
-				name: "",
+				name: '',
 				countryId: undefined,
 				sectorId: undefined,
 				jobId: undefined,
-				message: "",
+				message: '',
 			} as unknown as PostPayload,
-			messageError: "",
-			counters: { countries: [], sectors: [] } as CountersData,
+			messageError: '',
 		}
+	},
+	props: {
+		countersData: {
+			type: Object as PropType<CountersResponse>,
+			required: true,
+		},
 	},
 	computed: {
 		filteredSectors() {
-			return this.counters.sectors.map((sc) => sc.sector)
+			if (!this.countersData || !this.countersData.sectors) {
+				return []
+			}
+			return this.countersData.sectors.map((sc) => sc.sector)
 		},
 		filteredJobs() {
+			if (!this.countersData || !this.countersData.sectors) {
+				return []
+			}
 			const selectedSectorId = this.post.sectorId
 			if (!selectedSectorId) {
 				return []
 			}
-			const selectedSectorCounter = this.counters.sectors.find(
+			const selectedSectorCounter = this.countersData.sectors.find(
 				(sc) => sc.sector.id === selectedSectorId,
 			)
 			if (!selectedSectorCounter) {
@@ -107,21 +109,7 @@ export default defineComponent({
 			return selectedSectorCounter.jobs
 		},
 	},
-	async mounted() {
-		await this.fetchCounters()
-	},
 	methods: {
-		async fetchCounters() {
-			try {
-				const response = await api.getAllCounters()
-				const responseData = response.data
-
-				this.counters.countries = responseData.countries
-				this.counters.sectors = responseData.sectors
-			} catch (error) {
-				console.error('Error fetching counters:', error)
-			}
-		},
 		validateMessage() {
 			const regex = /^[a-zA-Z0-9,.!?\s]*$/
 			if (this.post.message && !regex.test(this.post.message)) {
@@ -153,7 +141,7 @@ export default defineComponent({
 				}
 			} catch (error: any) {
 				console.error('Error submitting post:', error)
-				alert(`An error occurred while submitting the post. ${error?.response?.data?.error}`,)
+				alert(`An error occurred while submitting the post. ${error?.response?.data?.error}`)
 			}
 		},
 	},

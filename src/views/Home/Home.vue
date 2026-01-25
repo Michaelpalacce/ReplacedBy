@@ -16,9 +16,11 @@
 	<hr />
 	<SectorsComponent :countersData="counters" />
 	<hr class="p-5" />
-	<MapComponent class="pb-5" :countriesData="countries" />
+	<div class="pb-5">
+		<MapComponent :countriesData="countries" />
+	</div>
 	<hr class="p-5 mt-10" />
-	<PostSubmissionForm />
+	<PostSubmissionForm :countersData="countersData" />
 	<hr class="p-5 mt-10" />
 	<FAQComponent />
 </template>
@@ -29,7 +31,7 @@ import MapComponent from '../../components/MapComponent.vue'
 import SectorsComponent from '../../components/SectorsComponent.vue'
 import FAQComponent from '../../components/FAQComponent.vue'
 import PostSubmissionForm from '../../components/PostSubmissionForm.vue'
-import api, * as communicator from '../../app/main/communicator'
+import api, { type CountersResponse, type Country, type SectorCounter } from '../../app/main/communicator'
 import { type ExtendedCounter } from '../../app/main/interface'
 import type { AxiosResponse } from 'axios'
 
@@ -49,6 +51,7 @@ export default {
 			countries: {} as {
 				[key: string]: number
 			},
+			countersData: {} as CountersResponse
 		}
 	},
 
@@ -61,7 +64,7 @@ export default {
 	methods: {
 		// refreshCounters will get the counters from the API. Should ideally be called every few seconds and not constantly
 		async refreshCounters() {
-			let response: AxiosResponse<communicator.CountersResponse>
+			let response: AxiosResponse<CountersResponse>
 			try {
 				response = await api.getAllCounters()
 			} catch (error) {
@@ -71,15 +74,16 @@ export default {
 
 			const responseData = response.data
 
+			this.countersData = responseData
 			this.updateSectors(responseData.sectors) // async
 			this.updateCountries(responseData.countries) // async
 		},
-		async updateCountries(responseData: communicator.Country[]) {
+		async updateCountries(responseData: Country[]) {
 			responseData.forEach((c) => {
 				this.countries[c.code] = c.hitCounter
 			})
 		},
-		async updateSectors(newData: communicator.SectorCounter[]) {
+		async updateSectors(newData: SectorCounter[]) {
 			// Map for efficiency
 			const oldSectorsMap = new Map(this.counters.map((c) => [c.sector.id, c]))
 
