@@ -4,7 +4,6 @@ import { createApp } from 'vue'
 // @ts-ignore
 import App from './App.vue'
 import router from './router'
-import Vue3MapChart from 'vue3-map-chart'
 import 'vue3-map-chart/dist/style.css'
 
 const app = createApp(App)
