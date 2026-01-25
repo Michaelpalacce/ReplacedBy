@@ -9,13 +9,13 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/Michaelpalacce/ReplacedByAI/internal/handlers"
-	"github.com/Michaelpalacce/ReplacedByAI/internal/migration"
-	"github.com/Michaelpalacce/ReplacedByAI/internal/routes"
-	"github.com/Michaelpalacce/ReplacedByAI/internal/services"
-	"github.com/Michaelpalacce/ReplacedByAI/pkg/database"
-	"github.com/Michaelpalacce/ReplacedByAI/pkg/environment"
-	"github.com/Michaelpalacce/ReplacedByAI/pkg/logger"
+	"github.com/Michaelpalacce/ReplacedBy/internal/handlers"
+	"github.com/Michaelpalacce/ReplacedBy/internal/migration"
+	"github.com/Michaelpalacce/ReplacedBy/internal/routes"
+	"github.com/Michaelpalacce/ReplacedBy/internal/services"
+	"github.com/Michaelpalacce/ReplacedBy/pkg/database"
+	"github.com/Michaelpalacce/ReplacedBy/pkg/environment"
+	"github.com/Michaelpalacce/ReplacedBy/pkg/logger"
 )
 
 func main() {

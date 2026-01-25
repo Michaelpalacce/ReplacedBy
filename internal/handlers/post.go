@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/Michaelpalacce/ReplacedByAI/internal/models"
-	"github.com/Michaelpalacce/ReplacedByAI/internal/services"
+	"github.com/Michaelpalacce/ReplacedBy/internal/models"
+	"github.com/Michaelpalacce/ReplacedBy/internal/services"
 	"github.com/gin-gonic/gin"
 )
 

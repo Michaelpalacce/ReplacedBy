@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Michaelpalacce/ReplacedByAI/internal/models"
+	"github.com/Michaelpalacce/ReplacedBy/internal/models"
 )
 
 type CounterCache struct {

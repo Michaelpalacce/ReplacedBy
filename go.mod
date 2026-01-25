@@ -1,4 +1,4 @@
-module github.com/Michaelpalacce/ReplacedByAI
+module github.com/Michaelpalacce/ReplacedBy
 
 go 1.25.6
 

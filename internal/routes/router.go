@@ -1,9 +1,9 @@
 package routes
 
 import (
-	"github.com/Michaelpalacce/ReplacedByAI/internal/handlers"
-	"github.com/Michaelpalacce/ReplacedByAI/pkg/environment"
-	"github.com/Michaelpalacce/ReplacedByAI/pkg/rate"
+	"github.com/Michaelpalacce/ReplacedBy/internal/handlers"
+	"github.com/Michaelpalacce/ReplacedBy/pkg/environment"
+	"github.com/Michaelpalacce/ReplacedBy/pkg/rate"
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 )

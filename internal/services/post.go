@@ -7,7 +7,7 @@ import (
 	"log/slog"
 	"regexp"
 
-	"github.com/Michaelpalacce/ReplacedByAI/internal/models"
+	"github.com/Michaelpalacce/ReplacedBy/internal/models"
 )
 
 // @TODO: We are raw-dogging some SQL here, maybe move to more appropriate place?
