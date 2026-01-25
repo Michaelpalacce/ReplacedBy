@@ -1,7 +1,7 @@
 <template>
 	<div class="carousel-container" @mouseenter="pauseCarousel" @mouseleave="resumeCarousel">
 		<div class="carousel-track" :style="{ transform: `translateX(${position}px)` }">
-			<div v-for="(post, index) in doubledPosts" class="carousel-item">
+			<div v-for="(post, index) in posts" class="carousel-item">
 				<div class="p-4 bg-ctp-surface0 rounded-lg shadow-xl h-full flex flex-col justify-between">
 					<div class="text-center mb-2">
 						<p v-if="post.name" class="text-ctp-lavender font-bold text-lg mb-1">{{ post.name }}</p>
@@ -32,7 +32,7 @@ export default defineComponent({
 	data() {
 		return {
 			posts: [] as Post[],
-			position: 70,
+			position: 70, // Offset
 			animationFrameId: 0,
 			currentPage: 1,
 			limit: 100,
@@ -42,9 +42,6 @@ export default defineComponent({
 		}
 	},
 	computed: {
-		doubledPosts(): Post[] {
-			return [...this.posts, ...this.posts]
-		},
 		truncatedMessage() {
 			return (message: string) => {
 				const maxLength = 100
@@ -69,7 +66,7 @@ export default defineComponent({
 			try {
 				const response = await api.getApprovedPosts(this.currentPage, this.limit)
 				if (response && response.data && Array.isArray(response.data.posts)) {
-					this.posts = [...this.posts, ...response.data.posts]
+					this.posts = response.data.posts
 					this.total = response.data.total
 					this.currentPage++
 				} else {
@@ -90,12 +87,13 @@ export default defineComponent({
 				const track = this.$el.querySelector('.carousel-track')
 				if (track) {
 					const trackWidth = track.scrollWidth
-					if (this.position <= -trackWidth / 2) {
+					console.log(-trackWidth / 2)
+					console.log(this.position)
+					if (this.position <= -trackWidth / 4) {
 						this.position = 0
-						if (this.posts.length < this.total) {
+						if ((this.currentPage - 1) * this.limit < this.total) {
 							await this.fetchPosts()
 						} else if (this.total > 0) {
-							// All posts have been fetched, reset to loop from start
 							this.currentPage = 1
 							this.posts = []
 							await this.fetchPosts()

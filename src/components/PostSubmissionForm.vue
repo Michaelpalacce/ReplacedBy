@@ -153,7 +153,7 @@ export default defineComponent({
 				}
 			} catch (error: any) {
 				console.error('Error submitting post:', error)
-				alert('An error occurred while submitting the post.')
+				alert(`An error occurred while submitting the post. ${error?.response?.data?.error}`,)
 			}
 		},
 	},

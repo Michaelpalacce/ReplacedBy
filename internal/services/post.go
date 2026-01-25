@@ -137,7 +137,7 @@ func (s *PostService) CreatePost(post *models.Post) (models.Post, error) {
 		}
 	}
 
-	s.log.Info("new post created and counters updated", "post_id", post.ID)
+	s.log.Info("New post created and counters updated", "post_id", post.ID)
 	return *post, nil
 }
 
