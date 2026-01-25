@@ -25,7 +25,7 @@ func Migrate(db *sql.DB, log *slog.Logger) error {
 	}{
 		{version: 1, name: "seed_data_countries", file: "migrations/1_seed_data_countries.sql"},
 		{version: 2, name: "seed_data_jobs_sectors", file: "migrations/2_seed_data_jobs_sectors.sql"},
-		{version: 3, name: "seed_posts", file: "migrations/3_seed_posts.sql"},
+		{version: 3, name: "create_posts_table", file: "migrations/3_create_posts_table.sql"},
 	}
 
 	log.Info("Running migrations...")

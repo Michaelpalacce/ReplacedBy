@@ -2,6 +2,7 @@ package routes
 
 import (
 	"github.com/Michaelpalacce/ReplacedByAI/internal/handlers"
+	"github.com/Michaelpalacce/ReplacedByAI/pkg/rate"
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 )
@@ -9,6 +10,7 @@ import (
 // SetupRouter configures the application routes.
 func SetupRouter(
 	counterHandler *handlers.CounterHandler,
+	postHandler *handlers.PostHandler,
 ) *gin.Engine {
 	r := gin.Default()
 	r.Use(gin.Recovery())
@@ -21,6 +23,18 @@ func SetupRouter(
 	counterRoutes := v1.Group("/counter")
 	{
 		counterRoutes.GET("", counterHandler.GetCounters)
+	}
+
+	// Post Routes
+	postRoutes := v1.Group("/posts")
+	{
+		postRoutes.GET("/approved", postHandler.GetApprovedPosts)
+
+		limited := postRoutes.Group("")
+		limited.Use(rate.RateLimiter())
+		{
+			limited.POST("", postHandler.CreatePost)
+		}
 	}
 
 	// // Items Routes

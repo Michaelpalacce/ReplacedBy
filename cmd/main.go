@@ -69,15 +69,13 @@ func main() {
 		os.Exit(1)
 	}
 
-	counterHandler := *handlers.NewCounterHandler(
-		counterSvc,
-	)
+	counterHandler := *handlers.NewCounterHandler(counterSvc)
+	postSvc := services.NewPostService(log.With(), db)
+	postHandler := *handlers.NewPostHandler(postSvc, log.With())
 
-	r := routes.SetupRouter(
-		&counterHandler,
-	)
+	r := routes.SetupRouter(&counterHandler, &postHandler)
 
-	// @TODO: Pass ADDRESS somehow
+	// @TODO: Pass ADDRESS someho
 	srv := &http.Server{Addr: ":8080", Handler: r}
 
 	// Ref: https://medium.com/@kittipat_1413/graceful-shutdown-in-golang-gin-a-complete-guide-130e3f075415
@@ -97,7 +95,7 @@ func main() {
 	defer cancel()
 
 	if err := srv.Shutdown(ctx); err != nil {
-		log.Error("Forced shutdown: %s", err)
+		log.Error("Forced shutdown", "err", err)
 		os.Exit(1)
 	}
 

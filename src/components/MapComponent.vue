@@ -1,4 +1,5 @@
 <template>
+	<h2 class="text-4xl font-bold text-ctp-text text-center">Replacements By Country</h2>
 	<MapChart :data="countriesData" :baseColor="baseColor">
 		<WorldMap />
 	</MapChart>

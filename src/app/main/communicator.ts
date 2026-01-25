@@ -32,15 +32,46 @@ export type CountersResponse = {
   countries: Country[]
 }
 
+//@TODO: FIX ME
+const BASE_URL = 'http://localhost:8080/api/v1'
+
+export interface PostPayload {
+  name?: string
+  countryId?: number
+  sectorId: number
+  jobId: number
+  message?: string
+  countryName?: string
+  sectorName?: string
+  jobTitle?: string
+}
+
 class ApiCommunicator {
-  /**
-   * @NOTE: This could have been a websocket, but it's extra work I don't want to do atm
-   * @TODO: Yikes, hardcoded. Fix me :)
-   */
   async getAllCounters(): Promise<AxiosResponse<CountersResponse>> {
-    const response = await axios.get(`http://localhost:8080/api/v1/counter`).catch((error) => {
+    const response = await axios.get(`${BASE_URL}/counter`).catch((error) => {
       return error
     })
+
+    if (response.message) throw response
+
+    return response
+  }
+
+  async createPost(post: PostPayload): Promise<AxiosResponse<any>> {
+    const response = await axios.post(`${BASE_URL}/posts`, post).catch((error) => {
+      return error
+    })
+
+    if (response.message) throw response
+
+    return response
+  }
+  async getApprovedPosts(page: number, limit: number): Promise<AxiosResponse<any>> {
+    const response = await axios
+      .get(`${BASE_URL}/posts/approved?page=${page}&limit=${limit}`)
+      .catch((error) => {
+        return error
+      })
 
     if (response.message) throw response
 

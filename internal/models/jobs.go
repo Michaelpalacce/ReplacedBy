@@ -2,7 +2,6 @@ package models
 
 import (
 	"database/sql"
-	"fmt"
 
 	_ "github.com/go-sql-driver/mysql"
 )
@@ -16,7 +15,7 @@ type Job struct {
 }
 
 func GetJobs(db *sql.DB, sectorID int) ([]Job, error) {
-	rows, err := db.Query(fmt.Sprintf("SELECT id, sector_id, slug, title, hit_counter FROM jobs WHERE sector_id=%d", sectorID))
+	rows, err := db.Query("SELECT id, sector_id, slug, title, hit_counter FROM jobs WHERE sector_id=?", sectorID)
 	if err != nil {
 		return nil, err
 	}
