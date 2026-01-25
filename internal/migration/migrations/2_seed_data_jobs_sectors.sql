@@ -203,6 +203,7 @@ INSERT INTO jobs (sector_id, slug, title) VALUES ((SELECT id FROM sectors WHERE 
 -- 12. ADMINISTRATION & HR
 -- --------------------------------------------------------
 INSERT INTO jobs (sector_id, slug, title) VALUES ((SELECT id FROM sectors WHERE slug = 'admin-hr'), 'administrative-assistant', 'Administrative Assistant');
+INSERT INTO jobs (sector_id, slug, title) VALUES ((SELECT id FROM sectors WHERE slug = 'admin-hr'), 'hr', 'Human Resources');
 INSERT INTO jobs (sector_id, slug, title) VALUES ((SELECT id FROM sectors WHERE slug = 'admin-hr'), 'hr-manager', 'HR Manager');
 INSERT INTO jobs (sector_id, slug, title) VALUES ((SELECT id FROM sectors WHERE slug = 'admin-hr'), 'office-manager', 'Office Manager');
 INSERT INTO jobs (sector_id, slug, title) VALUES ((SELECT id FROM sectors WHERE slug = 'admin-hr'), 'recruiter', 'Recruiter');
