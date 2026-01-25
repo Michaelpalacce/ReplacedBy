@@ -7,13 +7,33 @@ import (
 	"log/slog"
 	"strings"
 
+	"github.com/Michaelpalacce/ReplacedBy/internal/models"
 	"github.com/hashicorp/go-multierror"
 )
 
 //go:embed migrations/*.sql
 var migrationFiles embed.FS
 
+var (
+	lockName       = "migrations_sync"
+	lockTTLSeconds = 30
+)
+
+// Migrate will run db migrations. If multiple processes are started, will perform locking to remove race conditions
 func Migrate(db *sql.DB, log *slog.Logger) error {
+	gotLock, err := models.Lock(db, lockName, lockTTLSeconds)
+	if err != nil {
+		return fmt.Errorf("error retrieving lock: %w", err)
+	}
+	if !gotLock {
+		return Migrate(db, log)
+	}
+	defer models.Unlock(db, lockName)
+
+	return doMigrate(db, log)
+}
+
+func doMigrate(db *sql.DB, log *slog.Logger) error {
 	if err := createMigrationIfNotExists(db); err != nil {
 		return fmt.Errorf("error ensuring migration table exists: %w", err)
 	}
