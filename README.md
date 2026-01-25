@@ -1,8 +1,14 @@
-# ReplacedBy (Work In Progress)
+# ReplacedBy
+
+[![Github Packages](https://github.com/Michaelpalacce/ReplacedBy/actions/workflows/docker.yml/badge.svg)](https://github.com/Michaelpalacce/ReplacedBy/actions/workflows/docker.yml)
 
 A simple project that is intended to track people and their stories about getting replaced by AI, Automation, Robots, etc.
 
-[Try It Out](https://replacedby.net). *down*
+<p align="center">
+<img src="static/Screenshot.png" alt="Screenshot">
+</p>
+
+[Try It Out](https://replacedby.net).
 
 ## AI Disclosure
 
@@ -35,9 +41,9 @@ more layoffs because of AI/Automation/Robots and I will add it here and update t
 
 ## Roadmap
 
+- [ ] **Priority** Better way to see posts, ordered by sector/job/etc.
 - [ ] Add a "news" section
-- [ ] Add a badge that can be generated
-- [ ] Better way to see posts, ordered by sector/job/etc.
+- [ ] Add a badge that can be generated for people impacted
 - [ ] Monthly reports
 
 ## Backend
