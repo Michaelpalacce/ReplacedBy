@@ -87,8 +87,6 @@ export default defineComponent({
 				const track = this.$el.querySelector('.carousel-track')
 				if (track) {
 					const trackWidth = track.scrollWidth
-					console.log(-trackWidth / 2)
-					console.log(this.position)
 					if (this.position <= -trackWidth / 4) {
 						this.position = 0
 						if ((this.currentPage - 1) * this.limit < this.total) {
