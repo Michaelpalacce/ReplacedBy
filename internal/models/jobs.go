@@ -2,6 +2,7 @@ package models
 
 import (
 	"database/sql"
+	"fmt"
 
 	_ "github.com/go-sql-driver/mysql"
 )
@@ -37,4 +38,14 @@ func GetJobs(db *sql.DB, sectorID int) ([]Job, error) {
 	}
 
 	return jobs, nil
+}
+
+func DoesJobExistInSector(db *sql.DB, sectorID, jobID int) (bool, error) {
+	var exists bool
+	err := db.QueryRow("SELECT EXISTS(SELECT 1 FROM jobs WHERE id = ? AND sector_id = ?)", jobID, sectorID).Scan(&exists)
+	if err != nil {
+		return false, fmt.Errorf("failed to validate job: %w", err)
+	}
+
+	return exists, nil
 }

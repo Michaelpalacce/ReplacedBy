@@ -10,7 +10,6 @@ import (
 	"github.com/Michaelpalacce/ReplacedBy/internal/models"
 )
 
-// @TODO: We are raw-dogging some SQL here, maybe move to more appropriate place?
 type PostService struct {
 	log *slog.Logger
 	db  *sql.DB
@@ -23,6 +22,7 @@ func NewPostService(log *slog.Logger, db *sql.DB) *PostService {
 	}
 }
 
+// ValidatePost makes sure that the message doesn't contain any weird characters and the selected country, job and sector exists
 func (s *PostService) ValidatePost(post *models.Post) error {
 	if post.Message != "" {
 		messageRegex := regexp.MustCompile(`^[a-zA-Z0-9,.!?\s]*$`)
@@ -34,29 +34,38 @@ func (s *PostService) ValidatePost(post *models.Post) error {
 		}
 	}
 
-	var exists bool
-	err := s.db.QueryRow("SELECT EXISTS(SELECT 1 FROM sectors WHERE id = ?)", post.SectorID).Scan(&exists)
-	if err != nil {
-		return fmt.Errorf("failed to validate sector: %w", err)
+	if post.Name != "" {
+		messageRegex := regexp.MustCompile(`^[a-zA-Z0-9,.!?\s]*$`)
+		if !messageRegex.MatchString(post.Name) {
+			return errors.New("name contains invalid characters")
+		}
+		if len(post.Message) > 64 {
+			return errors.New("message cannot be more than 64 characters")
+		}
 	}
-	if !exists {
+
+	if exists, err := models.DoesSectorExist(s.db, post.SectorID); err != nil || !exists {
+		if err != nil {
+			return fmt.Errorf("failed to validate sector: %w", err)
+		}
+
 		return errors.New("invalid sector ID")
 	}
 
-	err = s.db.QueryRow("SELECT EXISTS(SELECT 1 FROM jobs WHERE id = ? AND sector_id = ?)", post.JobID, post.SectorID).Scan(&exists)
-	if err != nil {
-		return fmt.Errorf("failed to validate job: %w", err)
-	}
-	if !exists {
+	if exists, err := models.DoesJobExistInSector(s.db, post.SectorID, post.JobID); err != nil || !exists {
+		if err != nil {
+			return fmt.Errorf("failed to validate job: %w", err)
+		}
+
 		return errors.New("invalid job ID for the selected sector")
 	}
 
 	if post.CountryID != 0 {
-		err = s.db.QueryRow("SELECT EXISTS(SELECT 1 FROM countries WHERE id = ?)", post.CountryID).Scan(&exists)
-		if err != nil {
-			return fmt.Errorf("failed to validate country: %w", err)
-		}
-		if !exists {
+		if exists, err := models.CountryExists(s.db, post.CountryID); err != nil || !exists {
+			if err != nil {
+				return fmt.Errorf("failed to validate country: %w", err)
+			}
+
 			return errors.New("invalid country ID")
 		}
 	}

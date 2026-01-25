@@ -2,6 +2,7 @@ package models
 
 import (
 	"database/sql"
+	"fmt"
 )
 
 type Country struct {
@@ -34,4 +35,14 @@ func GetCountries(db *sql.DB) ([]Country, error) {
 	}
 
 	return countries, nil
+}
+
+func CountryExists(db *sql.DB, countryID int) (bool, error) {
+	var exists bool
+	err := db.QueryRow("SELECT EXISTS(SELECT 1 FROM countries WHERE id = ?)", countryID).Scan(&exists)
+	if err != nil {
+		return false, fmt.Errorf("failed to validate country: %w", err)
+	}
+
+	return exists, nil
 }

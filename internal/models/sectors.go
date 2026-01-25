@@ -2,6 +2,7 @@ package models
 
 import (
 	"database/sql"
+	"fmt"
 
 	_ "github.com/go-sql-driver/mysql"
 )
@@ -36,4 +37,13 @@ func GetSectors(db *sql.DB) ([]Sector, error) {
 	}
 
 	return sectors, nil
+}
+
+func DoesSectorExist(db *sql.DB, sectorID int) (bool, error) {
+	var exists bool
+	err := db.QueryRow("SELECT EXISTS(SELECT 1 FROM sectors WHERE id = ?)", sectorID).Scan(&exists)
+	if err != nil {
+		return false, fmt.Errorf("failed to validate sector: %w", err)
+	}
+	return exists, nil
 }
