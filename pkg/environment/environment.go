@@ -14,8 +14,7 @@ type Environment struct {
 	MySQLDatabase     string
 	MySQLPort         uint16
 	MySQLHostname     string
-
-	Port uint16
+	Port              string
 }
 
 // NewEnvironment will parse the environment variables and return a struct
@@ -64,16 +63,13 @@ func NewEnvironment() (*Environment, error) {
 	}
 	env.MySQLPort = uint16(mysqlPort)
 
-	portStr := os.Getenv("PORT")
-	if portStr == "" {
-		return nil, fmt.Errorf("could not retrieve `PORT` from environment")
+	if env.Port, err = getRequired("PORT"); err != nil {
+		return nil, err
 	}
-
-	port, err := strconv.ParseUint(portStr, 10, 16)
-	if err != nil {
-		return nil, fmt.Errorf("invalid `PORT`: %w", err)
-	}
-	env.Port = uint16(port)
 
 	return env, nil
+}
+
+func IsProd() bool {
+	return os.Getenv("ENV") == "prod"
 }

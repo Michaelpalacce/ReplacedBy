@@ -2,6 +2,7 @@ package routes
 
 import (
 	"github.com/Michaelpalacce/ReplacedByAI/internal/handlers"
+	"github.com/Michaelpalacce/ReplacedByAI/pkg/environment"
 	"github.com/Michaelpalacce/ReplacedByAI/pkg/rate"
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
@@ -15,7 +16,20 @@ func SetupRouter(
 	r := gin.Default()
 	r.Use(gin.Recovery())
 	r.Use(gin.Logger())
-	r.Use(cors.Default()) // @TODO: Don't allow everything at some point
+	if environment.IsProd() {
+		gin.SetMode(gin.ReleaseMode)
+		r.Use(cors.New(cors.Config{
+			AllowOrigins:     []string{"https://ihavebeenreplaced.com"},
+			AllowMethods:     []string{"GET", "POST"},
+			AllowHeaders:     []string{"*"},
+			ExposeHeaders:    []string{"*"},
+			AllowCredentials: true,
+			MaxAge:           12 * 3600,
+		}))
+	} else {
+		gin.SetMode(gin.DebugMode)
+		r.Use(cors.Default())
+	}
 
 	v1 := r.Group("/api/v1")
 

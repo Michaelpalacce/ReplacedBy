@@ -75,8 +75,7 @@ func main() {
 
 	r := routes.SetupRouter(&counterHandler, &postHandler)
 
-	// @TODO: Pass ADDRESS someho
-	srv := &http.Server{Addr: ":8080", Handler: r}
+	srv := &http.Server{Addr: env.Port, Handler: r}
 
 	// Ref: https://medium.com/@kittipat_1413/graceful-shutdown-in-golang-gin-a-complete-guide-130e3f075415
 	go func() {
