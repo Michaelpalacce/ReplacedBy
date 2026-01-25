@@ -16,6 +16,14 @@ export PORT=8080
 export ENV="dev" # or `prod`
 ```
 
+# Backend
+
+## Run server
+
+```sh
+go run main.go
+```
+
 # Frontend
 
 ## Recommended Browser Setup

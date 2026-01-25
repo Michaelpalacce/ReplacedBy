@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"database/sql"
+	"embed"
 	"net/http"
 	"os"
 	"os/signal"
@@ -17,6 +18,11 @@ import (
 	"github.com/Michaelpalacce/ReplacedBy/pkg/environment"
 	"github.com/Michaelpalacce/ReplacedBy/pkg/logger"
 )
+
+// This directive tells Go to include the 'dist' folder in the binary
+//
+//go:embed dist
+var staticFiles embed.FS
 
 func main() {
 	logger.ConfigureLogging()
@@ -73,7 +79,11 @@ func main() {
 	postSvc := services.NewPostService(log.With(), db)
 	postHandler := *handlers.NewPostHandler(postSvc, log.With())
 
-	r := routes.SetupRouter(&counterHandler, &postHandler)
+	r, err := routes.SetupRouter(&counterHandler, &postHandler, staticFiles)
+	if err != nil {
+		log.Error("failed to create new router", "err", err)
+		os.Exit(1)
+	}
 
 	srv := &http.Server{Addr: env.Port, Handler: r}
 

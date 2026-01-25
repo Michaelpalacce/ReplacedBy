@@ -1,6 +1,12 @@
 package routes
 
 import (
+	"embed"
+	"fmt"
+	"io/fs"
+	"net/http"
+	"strings"
+
 	"github.com/Michaelpalacce/ReplacedBy/internal/handlers"
 	"github.com/Michaelpalacce/ReplacedBy/pkg/environment"
 	"github.com/Michaelpalacce/ReplacedBy/pkg/rate"
@@ -12,7 +18,8 @@ import (
 func SetupRouter(
 	counterHandler *handlers.CounterHandler,
 	postHandler *handlers.PostHandler,
-) *gin.Engine {
+	staticFiles embed.FS,
+) (*gin.Engine, error) {
 	r := gin.Default()
 	r.Use(gin.Recovery())
 	r.Use(gin.Logger())
@@ -30,6 +37,8 @@ func SetupRouter(
 		gin.SetMode(gin.DebugMode)
 		r.Use(cors.Default())
 	}
+	r.RedirectTrailingSlash = false
+	r.RedirectFixedPath = false
 
 	v1 := r.Group("/api/v1")
 
@@ -51,14 +60,37 @@ func SetupRouter(
 		}
 	}
 
-	// // Items Routes
-	// itemsRoutes := v1.Group("/items")
-	// itemsRoutes.Use(authMiddleware)
-	// {
-	// 	itemsRoutes.GET("/", itemHandler.GetItem)
-	// 	itemsRoutes.POST("/", itemHandler.CreateItem)
-	// 	itemsRoutes.DELETE("/", itemHandler.DeleteItem)
-	// }
+	subFS, err := fs.Sub(staticFiles, "dist/assets")
+	if err != nil {
+		return nil, fmt.Errorf("error trying to find embedded assets: %w", err)
+	}
+	// Frontend
+	r.StaticFS("/assets", http.FS(subFS))
+	r.NoRoute(func(c *gin.Context) {
+		if strings.HasPrefix(c.Request.URL.Path, "/api") {
+			c.JSON(404, gin.H{"error": "API endpoint not found"})
+			return
+		}
 
-	return r
+		if c.Request.URL.Path == "/favicon.ico" {
+			iconBytes, err := staticFiles.ReadFile("dist/favicon.ico")
+			if err != nil {
+				c.AbortWithStatus(404)
+				return
+			}
+
+			c.Data(200, "image/x-icon", iconBytes)
+			return
+		}
+
+		indexBytes, err := staticFiles.ReadFile("dist/index.html")
+		if err != nil {
+			c.String(500, "Internal Server Error: Could not load frontend")
+			return
+		}
+
+		c.Data(200, "text/html; charset=utf-8", indexBytes)
+	})
+
+	return r, nil
 }
