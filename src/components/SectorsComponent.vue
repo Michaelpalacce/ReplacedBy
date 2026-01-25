@@ -17,6 +17,11 @@
 							<h2 class="text-ctp-text text-xl font-semibold">{{ counter.sector.name }}</h2>
 							<CountUp :startVal="counter.previousHit || 0" class="text-ctp-red text-3xl font-bold"
 								:endVal="counter.sector.hitCounter" :duration="2" />
+											<div class="w-full h-4 bg-ctp-surface2 rounded-full overflow-hidden mt-2">
+												<div class="h-full bg-ctp-red rounded-full" :style="{
+													width: getPercentage(counter.sector.hitCounter, totalReplacements) + '%',
+												}"></div>
+											</div>
 						</div>
 
 						<transition name="expand">
