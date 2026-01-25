@@ -21,7 +21,7 @@
 			naughty." />
 			<hr class="border-ctp-surface1 mb-4 w-full" />
 
-			<FAQItem question="Is my post going to be shown?" answer="It's a manual approval... I will periodically check what is available
+			<FAQItem question="Is my post going to be shown?" answer="It's a manual approval process... I will periodically check what is available
 			and approve it." />
 			<hr class="border-ctp-surface1 mb-4 w-full" />
 
