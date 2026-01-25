@@ -23,7 +23,7 @@
 
 			<div class="mb-4">
 				<label for="sector" class="block text-ctp-text text-sm font-bold mb-2">Sector:</label>
-				<select id="sector" v-model="post.sectorId" required @change="post.jobId = undefined"
+				<select id="sector" v-model="post.sectorId" required @change="post.jobId = -1"
 					class="shadow appearance-none border rounded w-full py-2 px-3 text-ctp-text leading-tight focus:outline-none focus:shadow-outline bg-ctp-base border-ctp-surface1">
 					<option value="">Select a Sector</option>
 					<option v-for="sector in filteredSectors" :key="sector.id" :value="sector.id">

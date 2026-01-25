@@ -14,7 +14,7 @@
 						</p>
 					</div>
 					<p class="text-ctp-text text-center text-base flex-grow flex items-center justify-center">
-						"{{ truncatedMessage(post.message) }}"
+						"{{ truncatedMessage(post.message as string) }}"
 					</p>
 				</div>
 			</div>
