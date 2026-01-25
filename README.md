@@ -13,7 +13,7 @@ export MYSQL_DATABASE=app
 export MYSQL_HOSTNAME=0.0.0.0
 export MYSQL_PORT=3306
 export PORT=8080
-export ENV="dev" # or `production`
+export ENV="dev" # or `prod`
 ```
 
 # Frontend
