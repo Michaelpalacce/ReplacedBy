@@ -1,8 +1,8 @@
-# ReplacedBy
+# ReplacedBy (Work In Progress)
 
 A simple project that is intended to track people and their stories about getting replaced by AI, Automation, Robots, etc.
 
-[Try It Out](https://replacedby.net).
+[Try It Out](https://replacedby.net). *down*
 
 ## AI Disclosure
 
