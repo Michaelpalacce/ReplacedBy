@@ -44,7 +44,7 @@
 			</div>
 
 			<div class="mb-6">
-				<label for="message" class="block text-ctp-text text-sm font-bold mb-2">Message Max 100 Characters
+				<label for="message" class="block text-ctp-text text-sm font-bold mb-2">Message Max 150 Characters
 					(Optional):</label>
 				<textarea id="message" v-model="post.message" @input="validateMessage" rows="4"
 					class="shadow appearance-none border rounded w-full py-2 px-3 text-ctp-text leading-tight focus:outline-none focus:shadow-outline bg-ctp-base border-ctp-surface1"></textarea>

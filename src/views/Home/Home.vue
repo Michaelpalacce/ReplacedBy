@@ -1,11 +1,11 @@
 <template>
 	<h1 class="text-7xl  text-center pt-20 pl-20 pr-20">
-		Who has been replaced by AI / Automation / Robots?
+		Who has been replaced?
 	</h1>
 
 	<p class="text-center pt-5 text-ctp-subtext0 text-xl">
-		If you've been replaced by any of the above, share your story, add your voice. There is a form
-		below.
+		If you've been replaced by AI / Automation / Robots, share your story, add your voice. Scroll down to submit
+		your story.
 	</p>
 	<p class="text-center pt-5 pb-20 text-ctp-subtext1">
 		To read more about why this site exists

@@ -10,14 +10,16 @@
 			<hr class="border-ctp-surface1 mb-4 w-full" />
 
 			<FAQItem question="Is there any data pre-seeded." answer="Yes. I went through recent news of layoffs and added ones that I
-			deemed relevant. Sources: " />
+			deemed relevant." link="https://github.com/Michaelpalacce/ReplacedBy?tab=readme-ov-file#sources"
+				linkText="Sources" />
 			<hr class="border-ctp-surface1 mb-4 w-full" />
 
 			<FAQItem question="Where can I find the source code for this?" answer="Check my github: "
 				link="https://github.com/Michaelpalacce/ReplacedBy" linkText="here" />
 			<hr class="border-ctp-surface1 mb-4 w-full" />
 
-			<FAQItem question="Where is it hosted?" answer="At home in my HomeLab. We pray the ISP gods are ok."
+			<FAQItem question="Where is it hosted?"
+				answer="At home in my HomeLab. If my ISP is ok with random traffic coming my way, we shouldn't have anything to worry about."
 				link="https://github.com/Michaelpalacce/HomeLab" linkText="Link" />
 			<hr class="border-ctp-surface1 mb-4 w-full" />
 
@@ -32,7 +34,8 @@
 			naughty." />
 			<hr class="border-ctp-surface1 mb-4 w-full" />
 
-			<FAQItem question="I am blocked and can't access this website, but I am reading the source doee, why?"
+			<FAQItem
+				question="I am blocked and can't access this website, (but I am reading the source and found this FAQ), why?"
 				answer="If you are
 			anywhere in China or Russia, you are geo blocked on my router level. False positives exist, send a support ticket to unifi.
 			Sorry!" />

@@ -19,6 +19,25 @@ A simple project that is intended to track people and their stories about gettin
 - **User Authentication**: Was debating a lot if I should or should not force the user to auth with google or something, but decided to implement rate limiting + cloudflare protections to "mitigate" malicious activity. While people can spam, it's up to them.
 - **Rate Limiting**: In memory for simplicity. Can be moved to redis easily but no need to complicate architecture for now.
 
+## Sources
+
+Some of the data has been "pre-seeded" based on some available news articles. This is not a final list, feel free to send me evidence of
+more layoffs because of AI/Automation/Robots and I will add it here and update the database. This is not an expansive list
+
+| Source | Seeded Amount |
+| --- | --- |
+| [IBM replacing HR](https://www.entrepreneur.com/business-news/ibm-ceo-ai-replaced-hundreds-of-human-resources-staff/491341) | Article claims "hunderds" so I added 200 |
+| [Salesforce CEO laying off 4000 sales reps](https://www.cnbc.com/2025/09/02/salesforce-ceo-confirms-4000-layoffs-because-i-need-less-heads-with-ai.html) | 4000 |
+| [Klarna aggressive job cuts](https://mlq.ai/news/klarna-ceo-admits-aggressive-ai-job-cuts-went-too-far-starts-hiring-again-after-us-ipo/) | 700 |
+| [Fiver in an open letter to employees](https://www.linkedin.com/pulse/fiverr-going-back-startup-mode-micha-kaufman-jfe6f/?trackingId=wH90fDVDiDQ%2BSJLnQ%2BMTEQ%3D%3D) | 250, hard to say which departments, will spread them out |
+| [Intuit laying off employees](https://fortune.com/2024/07/10/intuit-layoffs-email-hiring-ai-transformation/) | 1800 |
+| [Chegg 45% of workforce](https://www.cnbc.com/2025/10/27/chegg-slashes-45percent-of-workforce-blames-new-realities-of-ai.html) | 388 |
+
+## TODOs
+
+- [ ] Add a "news" section
+- [ ] Add a badge that can be generated
+
 ## Backend
 
 ### Run server
