@@ -19,7 +19,7 @@ func SetupRouter(
 	if environment.IsProd() {
 		gin.SetMode(gin.ReleaseMode)
 		r.Use(cors.New(cors.Config{
-			AllowOrigins:     []string{"https://ihavebeenreplaced.com"},
+			AllowOrigins:     []string{"https://replacedby.net"},
 			AllowMethods:     []string{"GET", "POST"},
 			AllowHeaders:     []string{"*"},
 			ExposeHeaders:    []string{"*"},
