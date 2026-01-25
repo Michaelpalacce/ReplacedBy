@@ -20,5 +20,5 @@ COPY --from=vuejsbuilder /app/dist /app/dist
 RUN CGO_ENABLED=0 GOOS=linux go build -o /server
 
 FROM scratch
-COPY --from=builder /server /server
+COPY --from=gobuilder /server /server
 ENTRYPOINT ["/server"]
