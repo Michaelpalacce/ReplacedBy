@@ -4,8 +4,7 @@
 		<h2 class="text-2xl font-bold text-ctp-text mb-4 text-center">Have you been replaced?</h2>
 		<form @submit.prevent="submitPost">
 			<div class="mb-4">
-				<label for="personName" class="block text-ctp-text text-sm font-bold mb-2">Person Name
-					(Optional):</label>
+				<label for="personName" class="block text-ctp-text text-sm font-bold mb-2">Your Name (Optional):</label>
 				<input type="text" id="personName" v-model="post.name"
 					class="shadow appearance-none border rounded w-full py-2 px-3 text-ctp-text leading-tight focus:outline-none focus:shadow-outline bg-ctp-base border-ctp-surface1" />
 			</div>
@@ -44,8 +43,7 @@
 			</div>
 
 			<div class="mb-6">
-				<label for="message" class="block text-ctp-text text-sm font-bold mb-2">Message Max 150 Characters
-					(Optional):</label>
+				<label for="message" class="block text-ctp-text text-sm font-bold mb-2">Message Max 150 Characters (Optional):</label>
 				<textarea id="message" v-model="post.message" @input="validateMessage" rows="4"
 					class="shadow appearance-none border rounded w-full py-2 px-3 text-ctp-text leading-tight focus:outline-none focus:shadow-outline bg-ctp-base border-ctp-surface1"></textarea>
 				<p v-if="messageError" class="text-ctp-red text-xs italic mt-2">{{ messageError }}</p>

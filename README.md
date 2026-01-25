@@ -37,6 +37,7 @@ more layoffs because of AI/Automation/Robots and I will add it here and update t
 
 - [ ] Add a "news" section
 - [ ] Add a badge that can be generated
+- [ ] Better way to see posts, ordered by sector/job/etc.
 
 ## Backend
 
