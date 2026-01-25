@@ -8,8 +8,8 @@
 		below.
 	</p>
 	<p class="text-center pt-5 pb-20 text-ctp-subtext1">
-		This is a social experiment and a memorial of sorts, born from
-		<a class="text-ctp-blue" href="https://garden.sgenov.dev/Automating-Into-Oblivion">a thought I had</a>.
+		To read more about why this site exists
+		<a class="text-ctp-blue" href="https://garden.sgenov.dev/Automating-Into-Oblivion">read this</a>.
 	</p>
 
 	<CarouselComponent />
