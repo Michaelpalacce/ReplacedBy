@@ -21,8 +21,6 @@ func SetupRouter(
 	staticFiles embed.FS,
 ) (*gin.Engine, error) {
 	r := gin.Default()
-	r.Use(gin.Recovery())
-	r.Use(gin.Logger())
 	if environment.IsProd() {
 		gin.SetMode(gin.ReleaseMode)
 		r.Use(cors.New(cors.Config{
