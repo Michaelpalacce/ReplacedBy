@@ -4,8 +4,7 @@
 	</h1>
 
 	<p class="text-center pt-5 text-ctp-subtext0 text-xl">
-		If you've been replaced by AI / Automation / Robots, share your story, add your voice. Scroll down to submit
-		your story.
+		If you've been replaced by AI / Automation / Robots, share your story, add your voice.
 	</p>
 	<p class="text-center pt-5 pb-20 text-ctp-subtext1">
 		To read more about why this site exists
