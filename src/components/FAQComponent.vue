@@ -2,12 +2,23 @@
 	<p class="text-center text-6xl">Frequently Asked Questions</p>
 	<div class="flex flex-col items-center p-5">
 		<div class="w-3/4">
+			<FAQItem question="How long will you keep this up?" answer="At least 2 years." />
+			<hr class="border-ctp-surface1 mb-4 w-full" />
+
+			<FAQItem question="Will you share updates?"
+				answer="Yeah I plan to make a monthly with how the landscape has changed!" />
+			<hr class="border-ctp-surface1 mb-4 w-full" />
+
+			<FAQItem question="Is there any data pre-seeded." answer="Yes. I went through recent news of layoffs and added ones that I
+			deemed relevant. Sources: " />
+			<hr class="border-ctp-surface1 mb-4 w-full" />
+
 			<FAQItem question="Where can I find the source code for this?" answer="Check my github: "
 				link="https://github.com/Michaelpalacce/ReplacedBy" linkText="here" />
 			<hr class="border-ctp-surface1 mb-4 w-full" />
 
-			<FAQItem question="Where is it hosted?" answer="At home in my"
-				link="https://github.com/Michaelpalacce/HomeLab" linkText="HomeLab" />
+			<FAQItem question="Where is it hosted?" answer="At home in my HomeLab. We pray the ISP gods are ok."
+				link="https://github.com/Michaelpalacce/HomeLab" linkText="Link" />
 			<hr class="border-ctp-surface1 mb-4 w-full" />
 
 			<FAQItem question="Who can vote?" answer="Pretty much anyone. The posts are not verified and they will increment the counters.
@@ -21,15 +32,33 @@
 			naughty." />
 			<hr class="border-ctp-surface1 mb-4 w-full" />
 
-			<FAQItem question="Is my post going to be shown?" answer="It's a manual approval process... I will periodically check what is available
-			and approve it." />
+			<FAQItem question="I am blocked and can't access this website, but I am reading the source doee, why?"
+				answer="If you are
+			anywhere in China or Russia, you are geo blocked on my router level. False positives exist, send a support ticket to unifi.
+			Sorry!" />
 			<hr class="border-ctp-surface1 mb-4 w-full" />
 
+			<FAQItem question="Is my post going to be shown?" answer="It's a manual approval process... I will periodically check what is available
+			and approve it. Will not accept any profanity, hate, self-promotion, unethical comments, etc. Be a nice person with normal
+			morals." />
+			<hr class="border-ctp-surface1 mb-4 w-full" />
+
+			<FAQItem question="Do you hate AI"
+				answer="No. But I have some thoughts about AI. You can read it over at my garden."
+				link="https://garden.sgenov.dev/#thoughts" , linkText="Garden Link" />
+			<hr class="border-ctp-surface1 mb-4 w-full" />
 
 			<FAQItem question="Weird carousel brother." answer="Yep." />
 			<hr class="border-ctp-surface1 mb-4 w-full" />
 
-			<FAQItem question="Design is horrible, help." answer="Designer 404." />
+			<FAQItem question="Design is horrible, help." answer="Designer 404. (That being said if you are a designer and want to
+			contribute, you will get a shoutout!)" />
+			<hr class="border-ctp-surface1 mb-4 w-full" />
+
+			<FAQItem question="I love AI, this site is the opposite of smart."
+				answer="Here's an educational video for you."
+				link="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1" ,
+				linkText="Video" />
 			<hr class="border-ctp-surface1 mb-4 w-full" />
 		</div>
 	</div>
