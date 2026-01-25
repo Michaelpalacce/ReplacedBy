@@ -25,7 +25,7 @@ func NewPostService(log *slog.Logger, db *sql.DB) *PostService {
 // ValidatePost makes sure that the message doesn't contain any weird characters and the selected country, job and sector exists
 func (s *PostService) ValidatePost(post *models.Post) error {
 	if post.Message != "" {
-		messageRegex := regexp.MustCompile(`^[a-zA-Z0-9,.!?\s]*$`)
+		messageRegex := regexp.MustCompile(`^[a-zA-Z0-9'",.!?\s]*$`)
 		if !messageRegex.MatchString(post.Message) {
 			return errors.New("message contains invalid characters")
 		}
@@ -35,7 +35,7 @@ func (s *PostService) ValidatePost(post *models.Post) error {
 	}
 
 	if post.Name != "" {
-		messageRegex := regexp.MustCompile(`^[a-zA-Z0-9,.!?\s]*$`)
+		messageRegex := regexp.MustCompile(`^[a-zA-Z0-9'",.!?\s]*$`)
 		if !messageRegex.MatchString(post.Name) {
 			return errors.New("name contains invalid characters")
 		}
@@ -60,14 +60,12 @@ func (s *PostService) ValidatePost(post *models.Post) error {
 		return errors.New("invalid job ID for the selected sector")
 	}
 
-	if post.CountryID != 0 {
-		if exists, err := models.CountryExists(s.db, post.CountryID); err != nil || !exists {
-			if err != nil {
-				return fmt.Errorf("failed to validate country: %w", err)
-			}
-
-			return errors.New("invalid country ID")
+	if exists, err := models.CountryExists(s.db, post.CountryID); err != nil || !exists {
+		if err != nil {
+			return fmt.Errorf("failed to validate country: %w", err)
 		}
+
+		return errors.New("invalid country ID")
 	}
 
 	return nil
@@ -94,28 +92,26 @@ func (s *PostService) CreatePost(post *models.Post) (models.Post, error) {
 		}
 	}()
 
-	if post.Message != "" {
-		res, err := tx.Exec(
-			"INSERT INTO posts (name, country_id, sector_id, job_id, post, approved) VALUES (?, ?, ?, ?, ?, ?)",
-			post.Name,
-			sql.NullInt64{Int64: int64(post.CountryID), Valid: post.CountryID != 0},
-			post.SectorID,
-			post.JobID,
-			post.Message,
-			post.Approved,
-		)
-		if err != nil {
-			s.log.Error("failed to create post", "err", err)
-			return models.Post{}, fmt.Errorf("failed to create post: %w", err)
-		}
-
-		id, err := res.LastInsertId()
-		if err != nil {
-			s.log.Error("failed to get last insert ID", "err", err)
-			return models.Post{}, fmt.Errorf("failed to get last insert ID: %w", err)
-		}
-		post.ID = fmt.Sprintf("%d", id)
+	res, err := tx.Exec(
+		"INSERT INTO posts (name, country_id, sector_id, job_id, post, approved) VALUES (?, ?, ?, ?, ?, ?)",
+		post.Name,
+		post.CountryID,
+		post.SectorID,
+		post.JobID,
+		post.Message,
+		post.Approved,
+	)
+	if err != nil {
+		s.log.Error("failed to create post", "err", err)
+		return models.Post{}, fmt.Errorf("failed to create post: %w", err)
 	}
+
+	id, err := res.LastInsertId()
+	if err != nil {
+		s.log.Error("failed to get last insert ID", "err", err)
+		return models.Post{}, fmt.Errorf("failed to get last insert ID: %w", err)
+	}
+	post.ID = fmt.Sprintf("%d", id)
 
 	_, err = tx.Exec("UPDATE sectors SET hit_counter = hit_counter + 1 WHERE id = ?", post.SectorID)
 	if err != nil {
@@ -129,12 +125,10 @@ func (s *PostService) CreatePost(post *models.Post) (models.Post, error) {
 		return models.Post{}, fmt.Errorf("failed to update job counter: %w", err)
 	}
 
-	if post.CountryID != 0 {
-		_, err = tx.Exec("UPDATE countries SET hit_counter = hit_counter + 1 WHERE id = ?", post.CountryID)
-		if err != nil {
-			s.log.Error("failed to update country counter", "country_id", post.CountryID, "err", err)
-			return models.Post{}, fmt.Errorf("failed to update country counter: %w", err)
-		}
+	_, err = tx.Exec("UPDATE countries SET hit_counter = hit_counter + 1 WHERE id = ?", post.CountryID)
+	if err != nil {
+		s.log.Error("failed to update country counter", "country_id", post.CountryID, "err", err)
+		return models.Post{}, fmt.Errorf("failed to update country counter: %w", err)
 	}
 
 	s.log.Info("New post created and counters updated", "post_id", post.ID)

@@ -10,8 +10,8 @@
 			</div>
 
 			<div class="mb-4">
-				<label for="country" class="block text-ctp-text text-sm font-bold mb-2">Country (Optional):</label>
-				<select id="country" v-model="post.countryId"
+				<label for="country" class="block text-ctp-text text-sm font-bold mb-2">Country:</label>
+				<select id="country" v-model="post.countryId" required
 					class="shadow appearance-none border rounded w-full py-2 px-3 text-ctp-text leading-tight focus:outline-none focus:shadow-outline bg-ctp-base border-ctp-surface1">
 					<option value="">Select a Country</option>
 					<option v-for="country in countersData.countries" :key="country.id" :value="country.id">
@@ -43,7 +43,8 @@
 			</div>
 
 			<div class="mb-6">
-				<label for="message" class="block text-ctp-text text-sm font-bold mb-2">Message Max 150 Characters (Optional):</label>
+				<label for="message" class="block text-ctp-text text-sm font-bold mb-2">Message Max 150 Characters
+					(Optional):</label>
 				<textarea id="message" v-model="post.message" @input="validateMessage" rows="4"
 					class="shadow appearance-none border rounded w-full py-2 px-3 text-ctp-text leading-tight focus:outline-none focus:shadow-outline bg-ctp-base border-ctp-surface1"></textarea>
 				<p v-if="messageError" class="text-ctp-red text-xs italic mt-2">{{ messageError }}</p>
@@ -109,7 +110,7 @@ export default defineComponent({
 	},
 	methods: {
 		validateMessage() {
-			const regex = /^[a-zA-Z0-9,.!?\s]*$/
+			const regex = /^[a-zA-Z0-9'"",.!?\s]*$/
 			if (this.post.message && !regex.test(this.post.message)) {
 				this.messageError =
 					'Only letters, numbers, commas, periods, question marks, and exclamation marks are allowed.'

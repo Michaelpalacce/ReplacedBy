@@ -22,8 +22,6 @@
 	<hr class="p-5 mt-10" />
 	<PostSubmissionForm :countersData="countersData" />
 	<hr class="p-5 mt-10" />
-	<h1 class="text-center text-xl">Coming soon... news.</h1>
-	<hr class="p-5 mt-10" />
 	<FAQComponent />
 </template>
 

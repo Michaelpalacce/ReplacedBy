@@ -2,9 +2,9 @@ CREATE TABLE IF NOT EXISTS posts (
     id INT AUTO_INCREMENT PRIMARY KEY,
     sector_id INT NOT NULL,
     job_id INT NOT NULL,
-    country_id INT,
+    country_id INT NOT NULL,
     name VARCHAR(100),
-    post VARCHAR(350) NOT NULL,
+    post VARCHAR(350),
     approved BOOLEAN NOT NULL DEFAULT FALSE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     

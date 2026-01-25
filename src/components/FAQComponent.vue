@@ -5,6 +5,10 @@
 			<FAQItem question="How long will you keep this up?" answer="At least 2 years." />
 			<hr class="border-ctp-surface1 mb-4 w-full" />
 
+			<FAQItem question="Is there a roadmap?" answer="Yeah, check the "
+				link="https://github.com/Michaelpalacce/ReplacedBy?tab=readme-ov-file#Roadmap" linkText="repo" />
+			<hr class="border-ctp-surface1 mb-4 w-full" />
+
 			<FAQItem question="Will you share updates?"
 				answer="Yeah I plan to make a monthly with how the landscape has changed!" />
 			<hr class="border-ctp-surface1 mb-4 w-full" />

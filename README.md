@@ -33,11 +33,12 @@ more layoffs because of AI/Automation/Robots and I will add it here and update t
 | [Intuit laying off employees](https://fortune.com/2024/07/10/intuit-layoffs-email-hiring-ai-transformation/) | 1800 |
 | [Chegg 45% of workforce](https://www.cnbc.com/2025/10/27/chegg-slashes-45percent-of-workforce-blames-new-realities-of-ai.html) | 388 |
 
-## TODOs
+## Roadmap
 
 - [ ] Add a "news" section
 - [ ] Add a badge that can be generated
 - [ ] Better way to see posts, ordered by sector/job/etc.
+- [ ] Monthly reports
 
 ## Backend
 
